@@ -534,7 +534,18 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors());
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://swiftpes-frontend.vercel.app",
+      "https://pestcontrolworcester.uk",
+      "https://www.pestcontrolworcester.uk",
+    ],
+    credentials: true,
+  })
+);
+
 app.use(express.json());
 
 app.get("/", (req, res) => {
